@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Prompt: Gamifikasi Edukasi Sensor Kamera</title>
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #0f172a;
+            --border: #334155;
+            --primary: #38bdf8;
+            --primary-hover: #0284c7;
+            --accent: #34d399;
+            --warning: #fbbf24;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1380px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Preset Bar */
+        .preset-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 24px;
+            background: var(--bg-card);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .preset-bar span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--warning);
+        }
+
+        .btn-preset {
+            background: #273549;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-preset:hover {
+            border-color: var(--primary);
+            background: #1e3a5f;
+        }
+
+        /* Layout Utama 2 Kolom */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .badge-github {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-left: auto;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #e2e8f0;
+        }
+
+        .hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: normal;
+            display: block;
+            margin-top: -3px;
+            margin-bottom: 6px;
+        }
+
+        select, input[type="text"], input[type="url"], textarea {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        /* Radio & Checkbox Cards */
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .radio-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .radio-card:hover {
+            border-color: var(--primary);
+        }
+
+        .radio-card input {
+            margin-top: 4px;
+            accent-color: var(--primary);
+        }
+
+        .radio-card-text strong {
+            display: block;
+            font-size: 0.88rem;
+        }
+
+        .radio-card-text small {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.3;
+            display: block;
+        }
+
+        .checkbox-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .checkbox-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            background: var(--bg-input);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .checkbox-item input {
+            accent-color: var(--accent);
+        }
+
+        /* Panel Output Sticky */
+        .output-panel {
+            position: sticky;
+            top: 20px;
+        }
+
+        #prompt-output {
+            width: 100%;
+            height: 490px;
+            background: #090d16;
+            border: 1px solid var(--border);
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 12px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.84rem;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #0f172a;
+        }
+
+        .btn-save {
+            background: #334155;
+            color: var(--text-main);
+        }
+
+        .btn-reset {
+            background: #451a1a;
+            color: #fca5a5;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--accent);
+            color: #0f172a;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .conditional-box {
+            margin-top: 10px;
+            padding: 14px;
+            background: rgba(56, 189, 248, 0.08);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 10px 10px 0;
+            display: none;
+        }
+
+        .conditional-box.gas-box {
+            background: rgba(52, 211, 153, 0.08);
+            border-left-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Generator Prompt: Gamifikasi Edukasi Sensor Kamera</h1>
+        <p>Rancang spesifikasi game berbasis webcam + Integrasi Google Sheets (Apps Script) & Siap Hosting GitHub Pages</p>
+    </header>
+
+    <!-- Preset Cepat -->
+    <div class="preset-bar">
+        <span>⚡ Contoh Preset Cepat:</span>
+        <button type="button" class="btn-preset" onclick="applyPreset('quizHead')">1. Kuis Miring Kepala + Leaderboard Sheets</button>
+        <button type="button" class="btn-preset" onclick="applyPreset('duelHands')">2. Duel 2 Pemain (Vs Teman)</button>
+        <button type="button" class="btn-preset" onclick="applyPreset('botPinch')">3. Sortir Materi Cubit Jari + Rekap Guru</button>
+        <button type="button" class="btn-preset" onclick="loadSavedPreset()">📂 Muat Simpanan Terakhir</button>
+    </div>
+
+    <div class="main-grid">
+        <!-- KOLOM KIRI: FORMULIR KONFIGURASI -->
+        <div class="form-column">
+
+            <!-- 1. IDENTITAS & MATERI PEMBELAJARAN -->
+            <div class="card">
+                <div class="card-title">1. Konteks & Materi Pembelajaran</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gameTitle">Judul Game / Media</label>
+                        <input type="text" id="gameTitle" placeholder="Contoh: AR Tangkap Unsur Kimia" oninput="generatePrompt()">
+                    </div>
+                    <div class="form-group">
+                        <label for="targetAudience">Jenjang / Target Pengguna</label>
+                        <select id="targetAudience" onchange="generatePrompt()">
+                            <option value="Siswa SD / Fase A-C (Visual cerah, font besar, instruksi sederhana)">SD / Anak-anak (Visual cerah & besar)</option>
+                            <option value="Siswa SMP (Interaktif, kompetitif, desain modern)">SMP (Interaktif & kompetitif)</option>
+                            <option value="Siswa SMA / SMK (Tantangan cepat, tampilan clean & profesional)" selected>SMA / SMK (Tantangan cepat & modern)</option>
+                            <option value="Umum / Mahasiswa">Umum / Mahasiswa</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subjectTopic">Mata Pelajaran & Topik Spesifik</label>
+                    <input type="text" id="subjectTopic" placeholder="Contoh: Matematika (Operasi Bilangan Bulat) / Bahasa Inggris (Irregular Verbs)" oninput="generatePrompt()">
+                </div>
+                <div class="form-group">
+                    <label for="contentData">Daftar Materi / Contoh Soal & Pengecoh (Opsional)</label>
+                    <span class="hint">Kosongkan jika ingin AI membuatkan bank soal/objeknya secara otomatis.</span>
+                    <textarea id="contentData" placeholder="Contoh: Target benar = Simbol Komponen Elektronika (Resistor, Kapasitor, Dioda). Pengecoh = Simbol yang salah atau bom." oninput="generatePrompt()"></textarea>
+                </div>
+            </div>
+
+            <!-- 2. JENIS SENSOR & GESTUR KAMERA -->
+            <div class="card">
+                <div class="card-title">2. Sensor Kamera & Mekanika Gestur</div>
+                <div class="form-group">
+                    <label for="sensorType">Pilih Teknologi Sensor Kamera</label>
+                    <select id="sensorType" onchange="updateSensorSubOptions(); generatePrompt();">
+                        <option value="hands">MediaPipe Hands — Pelacakan Tangan & Jari</option>
+                        <option value="facemesh">MediaPipe Face Mesh — Pelacakan Wajah & Kepala</option>
+                        <option value="pose">MediaPipe Pose — Pelacakan Tubuh Penuh</option>
+                        <option value="pixel_motion">HTML5 Canvas Pixel Motion — Deteksi Gerakan Cepat (Tanpa AI Berat)</option>
+                        <option value="color_tracking">Color Tracking — Pelacakan Benda Berwarna Kontras</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gestureTrigger">Aksi / Gestur Kontrol Utama</label>
+                    <select id="gestureTrigger" onchange="generatePrompt()"></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customSensor">Kustomisasi Sensor / Gestur Tambahan (Opsional)</label>
+                    <input type="text" id="customSensor" placeholder="Contoh: Tambahkan gestur angkat 5 jari untuk mengaktifkan perisai pelindung selama 5 detik" oninput="generatePrompt()">
+                </div>
+            </div>
+
+            <!-- 3. JENIS PERMAINAN -->
+            <div class="card">
+                <div class="card-title">3. Jenis & Mekanika Permainan</div>
+                <div class="form-group">
+                    <label for="gameType">Pilih Genre Permainan</label>
+                    <select id="gameType" onchange="generatePrompt()">
+                        <option value="Catch & Avoid (Objek jatuh dari atas atau melayang, pemain menangkap target yang benar dan menghindari pengecoh)">Catch & Avoid (Tangkap Target & Hindari Pengecoh)</option>
+                        <option value="Gesture Quiz (Soal muncul di layar, pemain memilih opsi jawaban A/B atau Benar/Salah dengan gestur)">Gesture Quiz (Kuis Pilihan Cepat dengan Gerakan)</option>
+                        <option value="Drag & Drop Sorting (Memindahkan/mencubit objek dan mengelompokkannya ke zona kategori yang sesuai)">Drag & Drop Sorting (Susun & Kelompokkan Objek)</option>
+                        <option value="Bubble Pop / Slice (Memecahkan gelembung atau menebas objek berantai sesuai urutan/kriteria soal)">Bubble Pop / Slice (Pecahkan / Tebas Target)</option>
+                        <option value="Rhythm / Virtual Instrument (Menyentuh zona nada/pola di layar sesuai ketukan atau urutan instruksi)">Rhythm / Pattern Touch (Sentuh Pola / Ritme Interaktif)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="customGameMechanic">Modifikasi Mekanika Game (Sesuai Kebutuhan)</label>
+                    <textarea id="customGameMechanic" placeholder="Contoh: Setiap 5 jawaban benar berturut-turut, masuk ke 'Bonus Round' selama 10 detik di mana semua objek bernilai poin ganda." oninput="generatePrompt()"></textarea>
+                </div>
+            </div>
+
+            <!-- 4. MODE BERMAIN (SINGLE / VS KOMPUTER / VS PEMAIN LAIN) -->
+            <div class="card">
+                <div class="card-title">4. Mode Bermain (Player Mode)</div>
+                <div class="option-grid">
+                    <label class="radio-card">
+                        <input type="radio" name="playMode" value="single" checked onchange="toggleModeDetails(); generatePrompt();">
+                        <div class="radio-card-text">
+                            <strong>Single Player</strong>
+                            <small>Bermain mandiri mengejar skor tertinggi & waktu.</small>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="playMode" value="vs_bot" onchange="toggleModeDetails(); generatePrompt();">
+                        <div class="radio-card-text">
+                            <strong>Vs Komputer (Bot AI)</strong>
+                            <small>Adu cepat mengumpulkan skor melawan AI simulasi.</small>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="playMode" value="vs_player_split" onchange="toggleModeDetails(); generatePrompt();">
+                        <div class="radio-card-text">
+                            <strong>Vs Pemain Lain (Split 1 Kamera)</strong>
+                            <small>2 pemain bersebelahan (kiri & kanan layar) bersamaan.</small>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="playMode" value="vs_player_turn" onchange="toggleModeDetails(); generatePrompt();">
+                        <div class="radio-card-text">
+                            <strong>Vs Pemain Lain (Bergantian)</strong>
+                            <small>Mode giliran (Pemain 1 lalu Pemain 2) dengan rekap pemenang.</small>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Opsi Kondisional Vs Bot -->
+                <div id="botOptions" class="conditional-box">
+                    <label for="botDifficulty">Tingkat Kesulitan Komputer (Bot AI)</label>
+                    <select id="botDifficulty" onchange="generatePrompt()">
+                        <option value="Mudah (Bot menjawab setiap 4-5 detik dengan akurasi 65%)">Mudah (Santai untuk pemula)</option>
+                        <option value="Sedang (Bot menjawab setiap 2.5-3.5 detik dengan akurasi 80%)" selected>Sedang (Seimbang)</option>
+                        <option value="Sulit (Bot menjawab setiap 1.5-2 detik dengan akurasi 92%)">Sulit (Kompetitif cepat)</option>
+                        <option value="Bisa dipilih pemain di menu awal (Mudah / Sedang / Sulit)">Sediakan pilihan level Bot di Menu Awal</option>
+                    </select>
+                </div>
+
+                <!-- Opsi Kondisional Vs Pemain Lain -->
+                <div id="multiplayerOptions" class="conditional-box">
+                    <label for="multiplayerDetail">Pengaturan 2 Pemain</label>
+                    <input type="text" id="multiplayerDetail" value="Sediakan input nama Pemain 1 (Zona Kiri - Biru) dan Pemain 2 (Zona Kanan - Merah), serta layar pengumuman pemenang di akhir." oninput="generatePrompt()">
+                </div>
+
+                <div class="form-group" style="margin-top: 12px;">
+                    <label for="customPlayMode">Aturan Mode Pemain Kustom (Opsional)</label>
+                    <input type="text" id="customPlayMode" placeholder="Contoh: Tambahkan juga opsi memilih antara Single Player atau 2 Pemain langsung di layar menu utama." oninput="generatePrompt()">
+                </div>
+            </div>
+
+            <!-- 5. ATURAN PERMAINAN & SKOR -->
+            <div class="card">
+                <div class="card-title">5. Aturan Permainan & Fitur Interaktif</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="durationRule">Aturan Durasi / Batas Permainan</label>
+                        <select id="durationRule" onchange="generatePrompt()">
+                            <option value="Pilihan waktu fleksibel di menu (30 detik, 1 menit, 2 menit, 3 menit)">Pilihan durasi di menu (30d - 3m)</option>
+                            <option value="Waktu tetap 60 detik (Countdown Timer)" selected>Waktu tetap 60 detik</option>
+                            <option value="Sistem 3 Nyawa (Game Over jika salah 3 kali atau nyawa habis)">Sistem 3 Nyawa (Tanpa batas waktu)</option>
+                            <option value="Balapan mencapai target 100 poin pertama kali">Siapa cepat mencapai 100 poin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="scoringRule">Sistem Poin & Kesulitan</label>
+                        <select id="scoringRule" onchange="generatePrompt()">
+                            <option value="Benar +10 poin, Salah -10 poin, kecepatan objek konstan">Benar +10 | Salah -10 (Kecepatan stabil)</option>
+                            <option value="Benar +10 poin, Salah -15 poin, kecepatan objek makin cepat tiap 30 poin" selected>Benar +10 | Salah -15 (Makin cepat bertahap)</option>
+                            <option value="Benar +10 poin + bonus combo beruntun, Salah reset combo">Sistem Combo Beruntun</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="customRules">Aturan Tambahan Lainnya (Bebas Sesuai Kebutuhan)</label>
+                    <textarea id="customRules" placeholder="Contoh: Jika pemain salah menjawab, tampilkan pembahasan singkat selama 2 detik sebelum lanjut. Wajib ada tombol Jeda (Pause) dan Ulangi Game." oninput="generatePrompt()"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Efek & Aksesibilitas Pendukung</label>
+                    <div class="checkbox-list">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="featAudio" checked onchange="generatePrompt()">
+                            <span>Efek Suara Sintesis (Web Audio API)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="featParticles" checked onchange="generatePrompt()">
+                            <span>Partikel Ledakan & Teks Skor Melayang</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="featFullscreen" checked onchange="generatePrompt()">
+                            <span>Tombol Layar Penuh (Fullscreen)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="featTTS" onchange="generatePrompt()">
+                            <span>Suara Pemandu (Text-to-Speech ID)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. INTEGRASI GOOGLE SPREADSHEET (APPS SCRIPT) & HOSTING GITHUB -->
+            <div class="card">
+                <div class="card-title">
+                    <span>6. Integrasi Google Spreadsheet & Hosting GitHub</span>
+                    <span class="badge-github">GitHub Pages Ready</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="gasMode">Sambungkan Hasil Permainan ke Google Spreadsheet (Apps Script)?</label>
+                    <select id="gasMode" onchange="toggleGasDetails(); generatePrompt();">
+                        <option value="none">Tidak perlu (Skor hanya tampil di layar akhir)</option>
+                        <option value="leaderboard" selected>Ya — Kirim Skor & Tampilkan Leaderboard Top 5</option>
+                        <option value="recap_log">Ya — Rekap Nilai Lengkap Siswa (Untuk Penilaian Guru)</option>
+                        <option value="both">Ya — Rekap Nilai Lengkap + Tampilkan Leaderboard Top 5</option>
+                    </select>
+                </div>
+
+                <div id="gasOptions" class="conditional-box gas-box">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gasSheetName">Nama Sheet di Spreadsheet</label>
+                            <input type="text" id="gasSheetName" value="Skor" placeholder="Contoh: Skor / RekapNilai" oninput="generatePrompt()">
+                        </div>
+                        <div class="form-group">
+                            <label for="gasColumns">Kolom Data yang Direkam</label>
+                            <input type="text" id="gasColumns" value="Timestamp, Nama, Kelas, Skor, Mode" placeholder="Contoh: Timestamp, Nama, Kelas, Skor" oninput="generatePrompt()">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gasUrl">URL Web App Google Apps Script (Opsional)</label>
+                        <span class="hint">Jika sudah punya URL deployment Apps Script, tempel di sini. Jika kosong, AI akan membuatkan placeholder siap isi.</span>
+                        <input type="url" id="gasUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" oninput="generatePrompt()">
+                    </div>
+
+                    <div class="checkbox-list">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="gasIncludeGuide" checked onchange="generatePrompt()">
+                            <span>Sertakan Kode Apps Script & Panduan Deploy di Komentar HTML</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="gasFallback" checked onchange="generatePrompt()">
+                            <span>Sertakan Fallback Skor Lokal jika Offline / Belum Diatur</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 12px;">
+                    <label for="githubConfig">Pengaturan Struktur Hosting GitHub Pages</label>
+                    <select id="githubConfig" onchange="generatePrompt()">
+                        <option value="single_index" selected>1 File HTML Tunggal (index.html) — Paling praktis untuk GitHub Pages</option>
+                        <option value="modular_folder">Terpisah (index.html, style.css, script.js) — Untuk proyek modular di GitHub</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- KOLOM KANAN: PREVIEW HASIL PROMPT -->
+        <div class="output-panel">
+            <div class="card">
+                <div class="card-title">📋 Hasil Prompt Siap Pakai</div>
+                <span class="hint" style="margin-bottom: 10px;">Prompt otomatis diperbarui saat Anda mengubah opsi di sebelah kiri. Anda juga dapat mengedit teks di bawah ini secara langsung.</span>
+                <textarea id="prompt-output" spellcheck="false"></textarea>
+                
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-copy" onclick="copyPrompt()">📋 Salin Prompt</button>
+                    <button type="button" class="btn btn-save" onclick="savePreset()">💾 Simpan</button>
+                    <button type="button" class="btn btn-reset" onclick="resetForm()">🔄 Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast">Prompt berhasil disalin!</div>
+
+<script>
+    const gestureOptionsMap = {
+        hands: [
+            "Ujung Jari Telunjuk (Landmark 8) menyentuh target; gestur V-Sign (✌️) untuk menjeda kursor",
+            "Gestur Cubit / Pinch (pertemuan ujung ibu jari & telunjuk) untuk menyeret (drag & drop) objek",
+            "Menghitung jumlah jari yang diacungkan (1-5 jari) sebagai jawaban angka langsung",
+            "Telapak tangan terbuka untuk menangkis/menghapus, kepalan tangan untuk mengunci pilihan"
+        ],
+        facemesh: [
+            "Buka mulut lalu tutup mulut (transisi mengunyah) tepat di posisi objek untuk menangkapnya",
+            "Miringkan kepala ke kiri untuk memilih opsi kiri (A/Salah) dan ke kanan untuk opsi kanan (B/Benar)",
+            "Gerakkan titik hidung sebagai kursor pengarah objek di layar",
+            "Kedipan mata cepat atau angkat alis untuk melompat / menembak target"
+        ],
+        pose: [
+            "Gerak tubuh bergeser ke kiri/kanan di depan kamera untuk menggerakkan karakter penangkap",
+            "Menyentuh titik target di seluruh area layar menggunakan pergelangan tangan kiri atau kanan",
+            "Melompat atau menunduk untuk menghindari rintangan sambil menjawab soal"
+        ],
+        pixel_motion: [
+            "Deteksi gerakan cepat (frame differencing) untuk menebas atau memukul objek yang muncul",
+            "Menggerakkan tangan di zona kiri atau kanan untuk mengisi bar pemilihan jawaban"
+        ],
+        color_tracking: [
+            "Melacak objek fisik berwarna cerah (misal: spidol/bola merah atau hijau) sebagai penunjuk kursor"
+        ]
+    };
+
+    function updateSensorSubOptions() {
+        const sensor = document.getElementById('sensorType').value;
+        const gestureSelect = document.getElementById('gestureTrigger');
+        gestureSelect.innerHTML = '';
+
+        gestureOptionsMap[sensor].forEach(optText => {
+            const opt = document.createElement('option');
+            opt.value = optText;
+            opt.innerText = optText;
+            gestureSelect.appendChild(opt);
+        });
+    }
+
+    function toggleModeDetails() {
+        const selectedMode = document.querySelector('input[name="playMode"]:checked').value;
+        const botBox = document.getElementById('botOptions');
+        const mpBox = document.getElementById('multiplayerOptions');
+
+        botBox.style.display = (selectedMode === 'vs_bot') ? 'block' : 'none';
+        mpBox.style.display = (selectedMode === 'vs_player_split' || selectedMode === 'vs_player_turn') ? 'block' : 'none';
+    }
+
+    function toggleGasDetails() {
+        const gasMode = document.getElementById('gasMode').value;
+        const gasBox = document.getElementById('gasOptions');
+        gasBox.style.display = (gasMode === 'none') ? 'none' : 'block';
+    }
+
+    function generatePrompt() {
+        const title = document.getElementById('gameTitle').value.trim() || "Game Edukasi Interaktif Kamera";
+        const audience = document.getElementById('targetAudience').value;
+        const topic = document.getElementById('subjectTopic').value.trim() || "Materi Pembelajaran Umum (Sesuaikan dengan contoh soal edukatif)";
+        const contentData = document.getElementById('contentData').value.trim();
+
+        const sensorSelect = document.getElementById('sensorType');
+        const sensorLabel = sensorSelect.options[sensorSelect.selectedIndex].text;
+        const gestureTrigger = document.getElementById('gestureTrigger').value;
+        const customSensor = document.getElementById('customSensor').value.trim();
+
+        const gameType = document.getElementById('gameType').value;
+        const customGameMechanic = document.getElementById('customGameMechanic').value.trim();
+
+        const playMode = document.querySelector('input[name="playMode"]:checked').value;
+        const botDifficulty = document.getElementById('botDifficulty').value;
+        const multiplayerDetail = document.getElementById('multiplayerDetail').value.trim();
+        const customPlayMode = document.getElementById('customPlayMode').value.trim();
+
+        const durationRule = document.getElementById('durationRule').value;
+        const scoringRule = document.getElementById('scoringRule').value;
+        const customRules = document.getElementById('customRules').value.trim();
+
+        // Fitur Interaktif
+        const featAudio = document.getElementById('featAudio').checked;
+        const featParticles = document.getElementById('featParticles').checked;
+        const featFullscreen = document.getElementById('featFullscreen').checked;
+        const featTTS = document.getElementById('featTTS').checked;
+
+        // Pengaturan Google Spreadsheet & GitHub
+        const gasMode = document.getElementById('gasMode').value;
+        const gasSheetName = document.getElementById('gasSheetName').value.trim() || "Skor";
+        const gasColumns = document.getElementById('gasColumns').value.trim() || "Timestamp, Nama, Kelas, Skor, Mode";
+        const gasUrl = document.getElementById('gasUrl').value.trim();
+        const gasIncludeGuide = document.getElementById('gasIncludeGuide').checked;
+        const gasFallback = document.getElementById('gasFallback').checked;
+        const githubConfig = document.getElementById('githubConfig').value;
+
+        // Rakit deskripsi Mode Bermain
+        let modeDescription = "";
+        if (playMode === 'single') {
+            modeDescription = "- Mode: Single Player (Pemain tunggal mengejar skor terbaik).";
+        } else if (playMode === 'vs_bot') {
+            modeDescription = `- Mode: Vs Komputer (Bot AI).\n- Perilaku Bot: ${botDifficulty}. Tampilkan bar/skor progres Bot AI secara real-time di HUD agar terasa kompetitif.`;
+        } else if (playMode === 'vs_player_split') {
+            modeDescription = `- Mode: Vs Pemain Lain (2 Pemain bersamaan dalam 1 layar kamera / Split-Screen).\n- Pembagian Layar: Bagi kanvas menjadi Zona Kiri (Pemain 1) dan Zona Kanan (Pemain 2) dengan garis pemisah tegas.\n- Detail: ${multiplayerDetail}`;
+        } else if (playMode === 'vs_player_turn') {
+            modeDescription = `- Mode: Vs Pemain Lain (Bergantian / Turn-Based).\n- Alur: Pemain 1 bermain terlebih dahulu hingga waktu habis, kemudian layar jeda persiapan Pemain 2, dan diakhiri layar perbandingan skor pemenang.\n- Detail: ${multiplayerDetail}`;
+        }
+        if (customPlayMode) {
+            modeDescription += `\n- Aturan Mode Tambahan: ${customPlayMode}`;
+        }
+
+        // Rakit bagian Integrasi Spreadsheet (Apps Script)
+        let gasSection = "";
+        if (gasMode === 'none') {
+            gasSection = "- Penyimpanan Skor: Tidak perlu koneksi database eksternal. Tampilkan skor akhir langsung di layar Game Over.";
+        } else {
+            const targetUrlValue = gasUrl ? `'${gasUrl}'` : `'https://script.google.com/macros/s/GANTI_DENGAN_URL_WEB_APP_ANDA/exec'`;
+            let modeObjective = "";
+            if (gasMode === 'leaderboard') {
+                modeObjective = "Kirim hasil permainan ke Google Sheets dan tampilkan tabel Leaderboard Top 5 skor tertinggi di layar Game Over.";
+            } else if (gasMode === 'recap_log') {
+                modeObjective = "Kirim rekap hasil permainan siswa ke Google Sheets untuk kebutuhan penilaian guru, dan tampilkan status konfirmasi ('Nilai berhasil terkirim ke Spreadsheet') di layar Game Over.";
+            } else if (gasMode === 'both') {
+                modeObjective = "Rekam seluruh data sesi siswa ke Google Sheets sekaligus kembalikan dan tampilkan tabel Leaderboard Top 5 skor tertinggi di layar Game Over.";
+            }
+
+            gasSection = `- Tujuan Integrasi: ${modeObjective}
+- Konfigurasi Endpoint: Deklarasikan konstanta \`const SCRIPT_URL = ${targetUrlValue};\` di bagian atas konfigurasi JavaScript.
+- Input Identitas Pemain: Sediakan kolom input identitas di layar awal (sesuaikan dengan kolom: ${gasColumns}) agar otomatis terkirim saat game berakhir.
+- Mekanisme Pengiriman (Anti-CORS GitHub Pages): Gunakan \`fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(...) })\` agar tidak terblokir preflight CORS saat dijalankan dari domain GitHub Pages.
+- Keamanan Render Data: Gunakan \`textContent\` / \`innerText\` (bukan \`innerHTML\` mentah) saat merender nama pemain ke tabel leaderboard untuk mencegah XSS.`;
+
+            if (gasIncludeGuide) {
+                gasSection += `\n- Kode Backend Apps Script & Panduan: Sertakan blok komentar HTML berisi kode lengkap Google Apps Script \`doPost(e)\` untuk sheet bernama "${gasSheetName}" dengan susunan kolom [${gasColumns}], lengkap dengan panduan langkah demi langkah cara Deploy sebagai Web App (Akses: "Siapa saja / Anyone").`;
+            }
+            if (gasFallback) {
+                gasSection += `\n- Penanganan Error / Offline: Jika \`SCRIPT_URL\` belum diganti atau perangkat sedang offline, tampilkan pesan status yang ramah dan sediakan fallback data lokal agar aplikasi tidak error.`;
+            }
+        }
+
+        // Rakit daftar standar arsitektur & hosting GitHub Pages
+        let techSpecs = [
+            githubConfig === 'single_index'
+                ? "Kemas seluruh kode (HTML, CSS, dan JavaScript) dalam 1 file HTML mandiri (`index.html`) tanpa backend server (PHP/Node) sehingga siap langsung di-hosting di GitHub Pages."
+                : "Pisahkan kode menjadi struktur proyek modular siap GitHub Pages (`index.html`, `style.css`, `script.js`) dengan path relatif yang bersih.",
+            "Pastikan semua tautan pustaka eksternal (MediaPipe CDN, Google Fonts, dll.) menggunakan protokol HTTPS agar kompatibel penuh dengan HTTPS GitHub Pages dan izin akses kamera browser (`getUserMedia`).",
+            "Gunakan bahasa antarmuka (UI) Bahasa Indonesia yang jelas, responsif untuk layar laptop/proyektor maupun ponsel.",
+            "Pisahkan render loop grafis (`requestAnimationFrame` dengan perhitungan delta time `dt`) dari proses deteksi kamera/AI agar animasi tetap mulus 60 FPS.",
+            "Terapkan efek cermin (mirroring) yang akurat pada umpan webcam dan pastikan semua teks/angka di kanvas tetap terbaca normal (tidak terbalik).",
+            "Sembunyikan elemen `<video>` asli di luar layar (`position: absolute; left: -10000px; width: 640px; height: 480px`) agar tidak dibekukan (throttled) oleh browser modern."
+        ];
+
+        if (featAudio) techSpecs.push("Buat efek suara sintesis (benar, salah, klik, game over) menggunakan Web Audio API tanpa membutuhkan file audio .mp3 eksternal.");
+        if (featParticles) techSpecs.push("Tambahkan efek visual partikel ledakan dan animasi teks poin melayang (+10 / -10) saat objek tersentuh.");
+        if (featFullscreen) techSpecs.push("Sertakan tombol untuk masuk/keluar mode Layar Penuh (Fullscreen API).");
+        if (featTTS) techSpecs.push("Gunakan Web Speech API (`speechSynthesis` bahasa `'id-ID'`) untuk membacakan instruksi atau soal secara otomatis.");
+
+        // Susun Prompt Akhir
+        let promptText = `Buatkan aplikasi web gamifikasi media pembelajaran interaktif berbasis sensor kamera dengan spesifikasi lengkap berikut:
+
+1. IDENTITAS & KONTEKS EDUKASI
+- Judul Aplikasi: ${title}
+- Target Pengguna: ${audience}
+- Mata Pelajaran / Topik: ${topic}
+${contentData ? `- Bank Materi / Contoh Konten: ${contentData}` : "- Bank Materi: Buatkan variasi soal/objek pembelajaran yang edukatif, akurat, dan acak sesuai topik di atas."}
+
+2. SENSOR KAMERA & KONTROL GESTUR
+- Teknologi Sensor: ${sensorLabel} (muat pustaka dari CDN HTTPS resmi jika menggunakan MediaPipe).
+- Mekanika Kontrol Utama: ${gestureTrigger}.
+- Berikan indikator visual (kursor/penanda) yang jelas pada titik deteksi kamera sehingga pengguna tahu kapan sensor aktif atau dijeda.
+${customSensor ? `- Kustomisasi Sensor Tambahan: ${customSensor}` : ""}
+
+3. GENRE & MEKANIKA PERMAINAN
+- Jenis Permainan: ${gameType}.
+${customGameMechanic ? `- Modifikasi Mekanika Khusus: ${customGameMechanic}` : ""}
+
+4. MODE BERMAIN
+${modeDescription}
+
+5. ATURAN SKOR, WAKTU & KONDISI MENANG
+- Durasi / Batas Permainan: ${durationRule}.
+- Sistem Poin & Dinamika: ${scoringRule}.
+${customRules ? `- Aturan Tambahan Khusus: ${customRules}` : ""}
+
+6. INTEGRASI GOOGLE SPREADSHEET (APPS SCRIPT)
+${gasSection}
+
+7. STANDAR KODE & KESIAPAN HOSTING GITHUB PAGES
+${techSpecs.map(item => `- ${item}`).join('\n')}
+
+Berikan kode HTML lengkap yang bersih, terstruktur, memiliki komentar penjelas di setiap bagian penting, dan langsung dapat dijalankan setelah di-upload ke GitHub Pages.`;
+
+        document.getElementById('prompt-output').value = promptText;
+    }
+
+    function copyPrompt() {
+        const output = document.getElementById('prompt-output');
+        output.select();
+        output.setSelectionRange(0, 99999);
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(output.value).then(() => showToast("Prompt berhasil disalin ke clipboard!"));
+        } else {
+            document.execCommand('copy');
+            showToast("Prompt berhasil disalin!");
+        }
+    }
+
+    function savePreset() {
+        const state = {
+            gameTitle: document.getElementById('gameTitle').value,
+            targetAudience: document.getElementById('targetAudience').value,
+            subjectTopic: document.getElementById('subjectTopic').value,
+            contentData: document.getElementById('contentData').value,
+            sensorType: document.getElementById('sensorType').value,
+            gestureTrigger: document.getElementById('gestureTrigger').value,
+            customSensor: document.getElementById('customSensor').value,
+            gameType: document.getElementById('gameType').value,
+            customGameMechanic: document.getElementById('customGameMechanic').value,
+            playMode: document.querySelector('input[name="playMode"]:checked').value,
+            botDifficulty: document.getElementById('botDifficulty').value,
+            multiplayerDetail: document.getElementById('multiplayerDetail').value,
+            customPlayMode: document.getElementById('customPlayMode').value,
+            durationRule: document.getElementById('durationRule').value,
+            scoringRule: document.getElementById('scoringRule').value,
+            customRules: document.getElementById('customRules').value,
+            featAudio: document.getElementById('featAudio').checked,
+            featParticles: document.getElementById('featParticles').checked,
+            featFullscreen: document.getElementById('featFullscreen').checked,
+            featTTS: document.getElementById('featTTS').checked,
+            gasMode: document.getElementById('gasMode').value,
+            gasSheetName: document.getElementById('gasSheetName').value,
+            gasColumns: document.getElementById('gasColumns').value,
+            gasUrl: document.getElementById('gasUrl').value,
+            gasIncludeGuide: document.getElementById('gasIncludeGuide').checked,
+            gasFallback: document.getElementById('gasFallback').checked,
+            githubConfig: document.getElementById('githubConfig').value
+        };
+        localStorage.setItem('ar_prompt_generator_preset_v2', JSON.stringify(state));
+        showToast("Konfigurasi tersimpan di browser!");
+    }
+
+    function loadSavedPreset() {
+        const saved = localStorage.getItem('ar_prompt_generator_preset_v2');
+        if (!saved) {
+            showToast("Belum ada konfigurasi tersimpan.");
+            return;
+        }
+        const s = JSON.parse(saved);
+        document.getElementById('gameTitle').value = s.gameTitle || "";
+        document.getElementById('targetAudience').value = s.targetAudience;
+        document.getElementById('subjectTopic').value = s.subjectTopic || "";
+        document.getElementById('contentData').value = s.contentData || "";
+        document.getElementById('sensorType').value = s.sensorType;
+        updateSensorSubOptions();
+        document.getElementById('gestureTrigger').value = s.gestureTrigger;
+        document.getElementById('customSensor').value = s.customSensor || "";
+        document.getElementById('gameType').value = s.gameType;
+        document.getElementById('customGameMechanic').value = s.customGameMechanic || "";
+        document.querySelector(`input[name="playMode"][value="${s.playMode}"]`).checked = true;
+        toggleModeDetails();
+        document.getElementById('botDifficulty').value = s.botDifficulty;
+        document.getElementById('multiplayerDetail').value = s.multiplayerDetail || "";
+        document.getElementById('customPlayMode').value = s.customPlayMode || "";
+        document.getElementById('durationRule').value = s.durationRule;
+        document.getElementById('scoringRule').value = s.scoringRule;
+        document.getElementById('customRules').value = s.customRules || "";
+        document.getElementById('featAudio').checked = s.featAudio;
+        document.getElementById('featParticles').checked = s.featParticles;
+        document.getElementById('featFullscreen').checked = s.featFullscreen;
+        document.getElementById('featTTS').checked = s.featTTS;
+        document.getElementById('gasMode').value = s.gasMode || "leaderboard";
+        toggleGasDetails();
+        document.getElementById('gasSheetName').value = s.gasSheetName || "Skor";
+        document.getElementById('gasColumns').value = s.gasColumns || "Timestamp, Nama, Kelas, Skor, Mode";
+        document.getElementById('gasUrl').value = s.gasUrl || "";
+        document.getElementById('gasIncludeGuide').checked = s.gasIncludeGuide !== false;
+        document.getElementById('gasFallback').checked = s.gasFallback !== false;
+        document.getElementById('githubConfig').value = s.githubConfig || "single_index";
+
+        generatePrompt();
+        showToast("Konfigurasi berhasil dimuat!");
+    }
+
+    function applyPreset(type) {
+        if (type === 'quizHead') {
+            document.getElementById('gameTitle').value = "Kuis Miring Kepala: Fakta atau Mitos Sains";
+            document.getElementById('targetAudience').value = "Siswa SMP (Interaktif, kompetitif, desain modern)";
+            document.getElementById('subjectTopic').value = "IPA Terpadu (Sistem Tata Surya & Fisika Dasar)";
+            document.getElementById('contentData').value = "Pernyataan Benar/Salah seputar planet dan gaya gravitasi.";
+            document.getElementById('sensorType').value = "facemesh";
+            updateSensorSubOptions();
+            document.getElementById('gestureTrigger').selectedIndex = 1;
+            document.getElementById('gameType').selectedIndex = 1;
+            document.querySelector('input[name="playMode"][value="single"]').checked = true;
+            document.getElementById('gasMode').value = "leaderboard";
+            document.getElementById('gasSheetName').value = "LeaderboardSains";
+            document.getElementById('gasColumns').value = "Timestamp, Nama, Kelas, Skor";
+        } else if (type === 'duelHands') {
+            document.getElementById('gameTitle').value = "Duel Cepat 2 Pemain: Tangkap Jawaban";
+            document.getElementById('targetAudience').value = "Siswa SMA / SMK (Tantangan cepat & modern)";
+            document.getElementById('subjectTopic').value = "Bahasa Inggris (Sinonim & Antonim Kosakata)";
+            document.getElementById('contentData').value = "Kata kunci muncul di tengah atas layar; pemain kiri dan kanan berlomba menyentuh terjemahan/sinonim yang benar di sisi masing-masing.";
+            document.getElementById('sensorType').value = "hands";
+            updateSensorSubOptions();
+            document.getElementById('gestureTrigger').selectedIndex = 0;
+            document.getElementById('gameType').selectedIndex = 0;
+            document.querySelector('input[name="playMode"][value="vs_player_split"]').checked = true;
+            document.getElementById('gasMode').value = "none";
+        } else if (type === 'botPinch') {
+            document.getElementById('gameTitle').value = "AR Sortir Limbah & Daur Ulang vs Bot";
+            document.getElementById('targetAudience').value = "Siswa SD / Fase A-C (Visual cerah, font besar, instruksi sederhana)";
+            document.getElementById('subjectTopic').value = "IPAS (Pengelompokan Sampah Organik & Anorganik)";
+            document.getElementById('contentData').value = "Emoji sampah organik (kulit pisang, daun, sisa apel) vs anorganik (botol plastik, kaleng, kardus).";
+            document.getElementById('sensorType').value = "hands";
+            updateSensorSubOptions();
+            document.getElementById('gestureTrigger').selectedIndex = 1;
+            document.getElementById('gameType').selectedIndex = 2;
+            document.querySelector('input[name="playMode"][value="vs_bot"]').checked = true;
+            document.getElementById('featTTS').checked = true;
+            document.getElementById('gasMode').value = "recap_log";
+            document.getElementById('gasSheetName').value = "RekapIPAS";
+            document.getElementById('gasColumns').value = "Timestamp, Nama Siswa, Kelas, Skor, Tingkat Kesulitan Bot";
+        }
+        toggleModeDetails();
+        toggleGasDetails();
+        generatePrompt();
+        showToast("Preset diterapkan!");
+    }
+
+    function resetForm() {
+        document.querySelectorAll('input[type="text"], input[type="url"], textarea').forEach(el => {
+            if (!['prompt-output', 'multiplayerDetail', 'gasSheetName', 'gasColumns'].includes(el.id)) {
+                el.value = '';
+            }
+        });
+        document.getElementById('gasSheetName').value = "Skor";
+        document.getElementById('gasColumns').value = "Timestamp, Nama, Kelas, Skor, Mode";
+        document.getElementById('sensorType').selectedIndex = 0;
+        updateSensorSubOptions();
+        document.getElementById('gameType').selectedIndex = 0;
+        document.querySelector('input[name="playMode"][value="single"]').checked = true;
+        document.getElementById('gasMode').value = "leaderboard";
+        toggleModeDetails();
+        toggleGasDetails();
+        generatePrompt();
+        showToast("Formulir di-reset.");
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Inisialisasi awal
+    updateSensorSubOptions();
+    toggleModeDetails();
+    toggleGasDetails();
+    generatePrompt();
+</script>
+
+</body>
+</html>
