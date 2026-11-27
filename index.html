@@ -33,14 +33,14 @@
         }
 
         .container {
-            max-width: 1380px;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
         header {
             text-align: center;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
             border-bottom: 1px solid var(--border);
         }
 
@@ -49,48 +49,88 @@
             background: linear-gradient(90deg, var(--primary), var(--accent));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         header p {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
 
-        /* Preset Bar */
-        .preset-bar {
+        /* Preset Gallery */
+        .preset-section {
+            background: var(--bg-card);
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .preset-header {
             display: flex;
+            justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 24px;
-            background: var(--bg-card);
-            padding: 12px 16px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
+            margin-bottom: 12px;
         }
 
-        .preset-bar span {
-            font-size: 0.85rem;
-            font-weight: 600;
+        .preset-header span {
+            font-size: 0.9rem;
+            font-weight: 700;
             color: var(--warning);
         }
 
-        .btn-preset {
-            background: #273549;
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: all 0.2s;
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 8px;
         }
 
-        .btn-preset:hover {
+        .btn-preset {
+            background: #243146;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 9px 12px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .btn-preset strong {
+            color: #f8fafc;
+            font-size: 0.85rem;
+        }
+
+        .btn-preset small {
+            color: var(--text-muted);
+            font-size: 0.74rem;
+        }
+
+        .btn-preset:hover, .btn-preset.active {
             border-color: var(--primary);
-            background: #1e3a5f;
+            background: #1a365d;
+            transform: translateY(-1px);
+        }
+
+        .btn-load-saved {
+            background: #1e293b;
+            border: 1px dashed var(--accent);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-load-saved:hover {
+            background: rgba(52, 211, 153, 0.12);
         }
 
         /* Layout Utama 2 Kolom */
@@ -116,7 +156,7 @@
         }
 
         .card-title {
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             font-weight: 700;
             color: var(--primary);
             margin-bottom: 14px;
@@ -189,7 +229,7 @@
 
         textarea {
             resize: vertical;
-            min-height: 70px;
+            min-height: 72px;
         }
 
         /* Radio & Checkbox Cards */
@@ -269,14 +309,14 @@
 
         #prompt-output {
             width: 100%;
-            height: 490px;
+            height: 510px;
             background: #090d16;
             border: 1px solid var(--border);
             color: #e2e8f0;
             padding: 16px;
             border-radius: 12px;
             font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             line-height: 1.5;
             resize: vertical;
         }
@@ -363,16 +403,53 @@
 <div class="container">
     <header>
         <h1>Generator Prompt: Gamifikasi Edukasi Sensor Kamera</h1>
-        <p>Rancang spesifikasi game berbasis webcam + Integrasi Google Sheets (Apps Script) & Siap Hosting GitHub Pages</p>
+        <p>Rancang berbagai adaptasi game interaktif berbasis webcam + Integrasi Google Sheets & Siap Hosting GitHub Pages</p>
     </header>
 
     <!-- Preset Cepat -->
-    <div class="preset-bar">
-        <span>⚡ Contoh Preset Cepat:</span>
-        <button type="button" class="btn-preset" onclick="applyPreset('quizHead')">1. Kuis Miring Kepala + Leaderboard Sheets</button>
-        <button type="button" class="btn-preset" onclick="applyPreset('duelHands')">2. Duel 2 Pemain (Vs Teman)</button>
-        <button type="button" class="btn-preset" onclick="applyPreset('botPinch')">3. Sortir Materi Cubit Jari + Rekap Guru</button>
-        <button type="button" class="btn-preset" onclick="loadSavedPreset()">📂 Muat Simpanan Terakhir</button>
+    <div class="preset-section">
+        <div class="preset-header">
+            <span>⚡ Pilih Contoh Adaptasi Permainan (Klik untuk memuat ke formulir):</span>
+            <button type="button" class="btn-load-saved" onclick="loadSavedPreset()">📂 Muat Simpanan Terakhir</button>
+        </div>
+        <div class="preset-grid" id="preset-grid">
+            <button type="button" class="btn-preset" onclick="applyPreset('runnerPose', this)">
+                <strong>🏃 Lari Halang Rintang (Pose)</strong>
+                <small>Lari/diam, geser kiri/kanan, lompat & nunduk</small>
+            </button>
+            <button type="button" class="btn-preset" onclick="applyPreset('multiHitPunch', this)">
+                <strong>🥊 Tinju Target Multi-Hit</strong>
+                <small>Pukul objek bergerak 3-5x hingga hancur</small>
+            </button>
+            <button type="button" class="btn-preset" onclick="applyPreset('fruitNinjaEdu', this)">
+                <strong>⚔️ Edu-Ninja Slicer (Fruit Ninja)</strong>
+                <small>Tebas jawaban soal/angka & hindari bom</small>
+            </button>
+            <button type="button" class="btn-preset" onclick="applyPreset('grabThrow', this)">
+                <strong>🎯 Lempar Sasaran AR</strong>
+                <small>Genggam/cubit objek & ayunkan ke target</small>
+            </button>
+            <button type="button" class="btn-preset" onclick="applyPreset('flappyBlink', this)">
+                <strong>👁️ Flappy Kedip Mata</strong>
+                <small>Kedip/angkat alis melewati pipa jawaban</small>
+            </button>
+            <button type="button" class="btn-preset" onclick="applyPreset('whackMole', this)">
+                <strong>🔨 Whack-a-Mole Edukasi</strong>
+                <small>Pukul cepat target benar yang muncul acak</small>
+            </button>
+            <button type="button" class="btn-preset" onclick="applyPreset('quizHead', this)">
+                <strong>🧠 Kuis Miring Kepala</strong>
+                <small>Miring kiri/kanan + Leaderboard Sheets</small>
+            </button>
+            <button type="button" class="btn-preset" onclick="applyPreset('duelHands', this)">
+                <strong>⚡ Duel 2 Pemain (Split-Screen)</strong>
+                <small>Adu cepat 2 siswa dalam 1 layar kamera</small>
+            </button>
+            <button type="button" class="btn-preset" onclick="applyPreset('botPinch', this)">
+                <strong>🤖 Sortir Materi Cubit (Vs Bot)</strong>
+                <small>Drag & drop klasifikasi objek lawan AI</small>
+            </button>
+        </div>
     </div>
 
     <div class="main-grid">
@@ -415,9 +492,9 @@
                     <label for="sensorType">Pilih Teknologi Sensor Kamera</label>
                     <select id="sensorType" onchange="updateSensorSubOptions(); generatePrompt();">
                         <option value="hands">MediaPipe Hands — Pelacakan Tangan & Jari</option>
-                        <option value="facemesh">MediaPipe Face Mesh — Pelacakan Wajah & Kepala</option>
-                        <option value="pose">MediaPipe Pose — Pelacakan Tubuh Penuh</option>
-                        <option value="pixel_motion">HTML5 Canvas Pixel Motion — Deteksi Gerakan Cepat (Tanpa AI Berat)</option>
+                        <option value="pose">MediaPipe Pose — Pelacakan Tubuh Penuh (Lari, Lompat, Nunduk, Geser)</option>
+                        <option value="facemesh">MediaPipe Face Mesh — Pelacakan Wajah, Kepala & Kedipan</option>
+                        <option value="pixel_motion">HTML5 Canvas Pixel Motion — Deteksi Gerakan Cepat / Tebasan</option>
                         <option value="color_tracking">Color Tracking — Pelacakan Benda Berwarna Kontras</option>
                     </select>
                 </div>
@@ -429,7 +506,7 @@
 
                 <div class="form-group">
                     <label for="customSensor">Kustomisasi Sensor / Gestur Tambahan (Opsional)</label>
-                    <input type="text" id="customSensor" placeholder="Contoh: Tambahkan gestur angkat 5 jari untuk mengaktifkan perisai pelindung selama 5 detik" oninput="generatePrompt()">
+                    <textarea id="customSensor" placeholder="Contoh: Kalibrasi tinggi bahu awal pemain selama 2 detik sebelum mulai agar deteksi lompat dan menunduk akurat untuk berbagai tinggi badan." oninput="generatePrompt()"></textarea>
                 </div>
             </div>
 
@@ -437,18 +514,22 @@
             <div class="card">
                 <div class="card-title">3. Jenis & Mekanika Permainan</div>
                 <div class="form-group">
-                    <label for="gameType">Pilih Genre Permainan</label>
+                    <label for="gameType">Pilih Genre / Adaptasi Permainan</label>
                     <select id="gameType" onchange="generatePrompt()">
+                        <option value="Endless Obstacle Runner (Lari halang rintang 3 jalur; karakter berlari saat pemain lari di tempat dan berhenti saat pemain diam, berpindah jalur kiri/kanan, melompati rintangan bawah, dan menunduk melewati rintangan atas)">Endless Obstacle Runner (Lari Halang Rintang 3 Jalur)</option>
+                        <option value="Multi-Hit Target Smash (Objek target bergerak melintasi layar dengan nyawa/HP Bar; pemain harus memukul/menumbuk objek tersebut beberapa kali berturut-turut hingga pecah hancur)">Multi-Hit Target Smash (Pukul Objek Bergerak Hingga Hancur)</option>
+                        <option value="Edu-Slicer / Fruit Ninja Adaptation (Objek soal/angka terlempar ke udara dengan gravitasi parabola; pemain mengayunkan tangan seperti pedang untuk menebas jawaban yang benar dan menghindari bom/pengecoh)">Edu-Slicer / Fruit Ninja (Tebas Objek Materi / Jawaban Soal)</option>
+                        <option value="Grab & Throw Target (Pemain menggenggam/mencubit objek soal lalu mengayunkan tangan untuk melemparnya ke sasaran/keranjang jawaban yang tepat berdasarkan arah dan kecepatan ayunan)">Grab & Throw (Memegang & Melempar Objek ke Sasaran)</option>
                         <option value="Catch & Avoid (Objek jatuh dari atas atau melayang, pemain menangkap target yang benar dan menghindari pengecoh)">Catch & Avoid (Tangkap Target & Hindari Pengecoh)</option>
                         <option value="Gesture Quiz (Soal muncul di layar, pemain memilih opsi jawaban A/B atau Benar/Salah dengan gestur)">Gesture Quiz (Kuis Pilihan Cepat dengan Gerakan)</option>
                         <option value="Drag & Drop Sorting (Memindahkan/mencubit objek dan mengelompokkannya ke zona kategori yang sesuai)">Drag & Drop Sorting (Susun & Kelompokkan Objek)</option>
-                        <option value="Bubble Pop / Slice (Memecahkan gelembung atau menebas objek berantai sesuai urutan/kriteria soal)">Bubble Pop / Slice (Pecahkan / Tebas Target)</option>
-                        <option value="Rhythm / Virtual Instrument (Menyentuh zona nada/pola di layar sesuai ketukan atau urutan instruksi)">Rhythm / Pattern Touch (Sentuh Pola / Ritme Interaktif)</option>
+                        <option value="Flappy Obstacle Jumper (Karakter terbang maju melewati celah rintangan bertingkat dengan kontrol kedipan mata / angkat alis sambil mengumpulkan jawaban)">Flappy Jumper (Kendali Kedipan / Alis Melewati Celah)</option>
+                        <option value="Whack-a-Mole Edukasi (Target muncul cepat di beberapa titik grid; pemain memukul target jawaban benar sebelum menghilang)">Whack-a-Mole (Pukul Cepat Target Muncul Acak)</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label for="customGameMechanic">Modifikasi Mekanika Game (Sesuai Kebutuhan)</label>
-                    <textarea id="customGameMechanic" placeholder="Contoh: Setiap 5 jawaban benar berturut-turut, masuk ke 'Bonus Round' selama 10 detik di mana semua objek bernilai poin ganda." oninput="generatePrompt()"></textarea>
+                    <textarea id="customGameMechanic" placeholder="Contoh: Setiap objek target memiliki 3 HP; setiap pukulan mengurangi 1 HP dengan efek getar (screen shake) dan percikan api sebelum meledak pada pukulan ke-3." oninput="generatePrompt()"></textarea>
                 </div>
             </div>
 
@@ -518,7 +599,7 @@
                         <select id="durationRule" onchange="generatePrompt()">
                             <option value="Pilihan waktu fleksibel di menu (30 detik, 1 menit, 2 menit, 3 menit)">Pilihan durasi di menu (30d - 3m)</option>
                             <option value="Waktu tetap 60 detik (Countdown Timer)" selected>Waktu tetap 60 detik</option>
-                            <option value="Sistem 3 Nyawa (Game Over jika salah 3 kali atau nyawa habis)">Sistem 3 Nyawa (Tanpa batas waktu)</option>
+                            <option value="Sistem 3 Nyawa (Game Over jika salah 3 kali atau menabrak rintangan 3 kali)">Sistem 3 Nyawa (Tanpa batas waktu)</option>
                             <option value="Balapan mencapai target 100 poin pertama kali">Siapa cepat mencapai 100 poin</option>
                         </select>
                     </div>
@@ -640,28 +721,29 @@
 <script>
     const gestureOptionsMap = {
         hands: [
-            "Ujung Jari Telunjuk (Landmark 8) menyentuh target; gestur V-Sign (✌️) untuk menjeda kursor",
-            "Gestur Cubit / Pinch (pertemuan ujung ibu jari & telunjuk) untuk menyeret (drag & drop) objek",
-            "Menghitung jumlah jari yang diacungkan (1-5 jari) sebagai jawaban angka langsung",
-            "Telapak tangan terbuka untuk menangkis/menghapus, kepalan tangan untuk mengunci pilihan"
-        ],
-        facemesh: [
-            "Buka mulut lalu tutup mulut (transisi mengunyah) tepat di posisi objek untuk menangkapnya",
-            "Miringkan kepala ke kiri untuk memilih opsi kiri (A/Salah) dan ke kanan untuk opsi kanan (B/Benar)",
-            "Gerakkan titik hidung sebagai kursor pengarah objek di layar",
-            "Kedipan mata cepat atau angkat alis untuk melompat / menembak target"
+            "Gerakan memukul / menumbuk cepat (deteksi dorongan tangan & perubahan ukuran/kecepatan telapak) untuk menghancurkan objek multi-hit",
+            "Ayunan tangan cepat (swipe velocity + jejak tebasan pedang) untuk membelah/menebas objek terbang seperti Fruit Ninja",
+            "Genggam / Cubit (pinch ibu jari & telunjuk) untuk memegang objek, lalu buka jari saat mengayun untuk melempar ke sasaran",
+            "Ujung Jari Telunjuk (Landmark 8) menyentuh/memukul target; gestur V-Sign (✌️) untuk menjeda kursor",
+            "Menghitung jumlah jari yang diacungkan (1-5 jari) sebagai jawaban angka langsung"
         ],
         pose: [
-            "Gerak tubuh bergeser ke kiri/kanan di depan kamera untuk menggerakkan karakter penangkap",
-            "Menyentuh titik target di seluruh area layar menggunakan pergelangan tangan kiri atau kanan",
-            "Melompat atau menunduk untuk menghindari rintangan sambil menjawab soal"
+            "Deteksi penuh: Lari di tempat vs Diam (gerakan vertikal bahu/pinggul), Geser Kiri/Kanan (posisi tengah bahu), Melompat (bahu naik melewati ambang), dan Menunduk (bahu turun melewati ambang)",
+            "Gerakan pukulan tinju (jab kanan/kiri menggunakan landmark pergelangan tangan & siku) untuk menghancurkan target bergerak",
+            "Menyentuh titik target di seluruh area layar menggunakan pergelangan tangan kiri atau kanan"
+        ],
+        facemesh: [
+            "Kedipan mata cepat (Eye Aspect Ratio menurun) atau angkat alis untuk melompat / menembak target",
+            "Miringkan kepala ke kiri untuk memilih opsi kiri (A/Salah) dan ke kanan untuk opsi kanan (B/Benar)",
+            "Buka mulut lalu tutup mulut (transisi mengunyah) tepat di posisi objek untuk menangkapnya",
+            "Gerakkan titik hidung sebagai kursor pengarah objek di layar"
         ],
         pixel_motion: [
-            "Deteksi gerakan cepat (frame differencing) untuk menebas atau memukul objek yang muncul",
+            "Deteksi gerakan cepat (frame differencing) dengan jejak tebasan untuk membelah atau memukul objek yang muncul",
             "Menggerakkan tangan di zona kiri atau kanan untuk mengisi bar pemilihan jawaban"
         ],
         color_tracking: [
-            "Melacak objek fisik berwarna cerah (misal: spidol/bola merah atau hijau) sebagai penunjuk kursor"
+            "Melacak objek fisik berwarna cerah (misal: spidol/bola merah atau hijau) sebagai penunjuk kursor / pedang tebas"
         ]
     };
 
@@ -787,8 +869,8 @@
             "Sembunyikan elemen `<video>` asli di luar layar (`position: absolute; left: -10000px; width: 640px; height: 480px`) agar tidak dibekukan (throttled) oleh browser modern."
         ];
 
-        if (featAudio) techSpecs.push("Buat efek suara sintesis (benar, salah, klik, game over) menggunakan Web Audio API tanpa membutuhkan file audio .mp3 eksternal.");
-        if (featParticles) techSpecs.push("Tambahkan efek visual partikel ledakan dan animasi teks poin melayang (+10 / -10) saat objek tersentuh.");
+        if (featAudio) techSpecs.push("Buat efek suara sintesis (benar, salah, pukul/tebas, klik, game over) menggunakan Web Audio API tanpa membutuhkan file audio .mp3 eksternal.");
+        if (featParticles) techSpecs.push("Tambahkan efek visual partikel ledakan dan animasi teks poin melayang (+10 / -10) saat objek tersentuh/hancur.");
         if (featFullscreen) techSpecs.push("Sertakan tombol untuk masuk/keluar mode Layar Penuh (Fullscreen API).");
         if (featTTS) techSpecs.push("Gunakan Web Speech API (`speechSynthesis` bahasa `'id-ID'`) untuk membacakan instruksi atau soal secara otomatis.");
 
@@ -804,7 +886,7 @@ ${contentData ? `- Bank Materi / Contoh Konten: ${contentData}` : "- Bank Materi
 2. SENSOR KAMERA & KONTROL GESTUR
 - Teknologi Sensor: ${sensorLabel} (muat pustaka dari CDN HTTPS resmi jika menggunakan MediaPipe).
 - Mekanika Kontrol Utama: ${gestureTrigger}.
-- Berikan indikator visual (kursor/penanda) yang jelas pada titik deteksi kamera sehingga pengguna tahu kapan sensor aktif atau dijeda.
+- Berikan indikator visual (kursor, kerangka tubuh/tangan tipis, atau HUD status gerakan) yang jelas sehingga pengguna tahu apakah gerakan mereka terbaca aktif oleh kamera.
 ${customSensor ? `- Kustomisasi Sensor Tambahan: ${customSensor}` : ""}
 
 3. GENRE & MEKANIKA PERMAINAN
@@ -873,12 +955,12 @@ Berikan kode HTML lengkap yang bersih, terstruktur, memiliki komentar penjelas d
             gasFallback: document.getElementById('gasFallback').checked,
             githubConfig: document.getElementById('githubConfig').value
         };
-        localStorage.setItem('ar_prompt_generator_preset_v2', JSON.stringify(state));
+        localStorage.setItem('ar_prompt_generator_preset_v3', JSON.stringify(state));
         showToast("Konfigurasi tersimpan di browser!");
     }
 
     function loadSavedPreset() {
-        const saved = localStorage.getItem('ar_prompt_generator_preset_v2');
+        const saved = localStorage.getItem('ar_prompt_generator_preset_v3');
         if (!saved) {
             showToast("Belum ada konfigurasi tersimpan.");
             return;
@@ -919,16 +1001,103 @@ Berikan kode HTML lengkap yang bersih, terstruktur, memiliki komentar penjelas d
         showToast("Konfigurasi berhasil dimuat!");
     }
 
-    function applyPreset(type) {
-        if (type === 'quizHead') {
+    function applyPreset(type, btnElement) {
+        // Highlight tombol preset aktif
+        document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+        if (btnElement) btnElement.classList.add('active');
+
+        // Reset field tambahan terlebih dahulu
+        document.getElementById('customSensor').value = "";
+        document.getElementById('customGameMechanic').value = "";
+        document.getElementById('customRules').value = "";
+
+        if (type === 'runnerPose') {
+            document.getElementById('gameTitle').value = "EduRunner AR: Lari Rintangan Pengetahuan";
+            document.getElementById('targetAudience').value = "Siswa SMP (Interaktif, kompetitif, desain modern)";
+            document.getElementById('subjectTopic').value = "PJOK & IPA (Gaya Hidup Sehat dan Sistem Gerak Manusia)";
+            document.getElementById('contentData').value = "Soal muncul di papan atas; di 3 jalur lintasan (Kiri, Tengah, Kanan) muncul rintangan palang tinggi (harus menunduk), batu rendah (harus melompat), dan gerbang jawaban.";
+            document.getElementById('sensorType').value = "pose";
+            updateSensorSubOptions();
+            document.getElementById('gestureTrigger').selectedIndex = 0; // Lari/diam, geser, lompat, nunduk
+            document.getElementById('customSensor').value = "Sertakan fase kalibrasi posisi berdiri netral selama 2 detik di awal permainan untuk merekam tinggi bahu dasar (baseline Y). Jika gerakan vertikal bahu aktif (lari di tempat), kecepatan karakter meningkat; jika diam, karakter melambat/berhenti.";
+            document.getElementById('gameType').selectedIndex = 0; // Endless Obstacle Runner
+            document.getElementById('customGameMechanic').value = "Tampilkan indikator status gerakan di pojok layar (BERLARI / DIAM / LOMPAT / MENUNDUK) beserta mini-avatar karakter yang mengikuti posisi tubuh pemain di 3 jalur.";
+            document.querySelector('input[name="playMode"][value="single"]').checked = true;
+            document.getElementById('durationRule').selectedIndex = 2; // Sistem 3 nyawa
+            document.getElementById('gasMode').value = "leaderboard";
+        } else if (type === 'multiHitPunch') {
+            document.getElementById('gameTitle').value = "AR Smash Hit: Hancurkan Target Bergerak";
+            document.getElementById('targetAudience').value = "Siswa SMA / SMK (Tantangan cepat & modern)";
+            document.getElementById('subjectTopic').value = "Kimia & Fisika (Rumus Senyawa dan Satuan SI)";
+            document.getElementById('contentData').value = "Pertanyaan muncul di atas (misal: 'Rumus Kimia Asam Sulfat'); beberapa kapsul target bergerak memantul di layar (misal: H2SO4, HCl, NaOH).";
+            document.getElementById('sensorType').value = "hands";
+            updateSensorSubOptions();
+            document.getElementById('gestureTrigger').selectedIndex = 0; // Gerakan memukul multi-hit
+            document.getElementById('customSensor').value = "Deteksi pukulan/tumbukan tangan saat kursor kepalan/telapak memasuki area target dengan kecepatan gerakan tertentu, disertai jeda cooldown 250ms per pukulan agar pemain harus mengayunkan pukulan berulang (tidak cukup menempelkan tangan).";
+            document.getElementById('gameType').selectedIndex = 1; // Multi-Hit Target Smash
+            document.getElementById('customGameMechanic').value = "Setiap objek target bergerak memiliki HP Bar di atasnya (butuh 4 kali pukulan untuk hancur). Setiap pukulan menampilkan retakan visual, efek screen-shake ringan, dan mengurangi 1 HP hingga pecah berkeping-keping pada pukulan ke-4.";
+            document.querySelector('input[name="playMode"][value="single"]').checked = true;
+            document.getElementById('durationRule').selectedIndex = 1; // 60 detik
+            document.getElementById('gasMode').value = "leaderboard";
+        } else if (type === 'fruitNinjaEdu') {
+            document.getElementById('gameTitle').value = "Edu-Ninja Slicer: Tebas Jawaban Cepat";
+            document.getElementById('targetAudience').value = "Siswa SD / Fase A-C (Visual cerah, font besar, instruksi sederhana)";
+            document.getElementById('subjectTopic').value = "Matematika (Kelipatan Bilangan, Bilangan Prima & Operasi Hitung)";
+            document.getElementById('contentData').value = "Instruksi misi di atas layar (misal: 'Tebas Bilangan Kelipatan 3!' atau 'Tebas Hasil dari 7 x 8!'). Buah/gelembung angka terlempar dari bawah ke atas, bercampur dengan bom dan angka pengecoh.";
+            document.getElementById('sensorType').value = "hands";
+            updateSensorSubOptions();
+            document.getElementById('gestureTrigger').selectedIndex = 1; // Swipe velocity tebasan pedang
+            document.getElementById('customSensor').value = "Gambar jejak cahaya pedang (blade trail) yang mengikuti pergerakan cepat ujung jari telunjuk; tebasan hanya sah jika kecepatan geser jari melewati ambang batas ayunan.";
+            document.getElementById('gameType').selectedIndex = 2; // Edu-Slicer / Fruit Ninja
+            document.getElementById('customGameMechanic').value = "Objek muncul dari bawah dengan fisika lemparan parabola dan gravitasi. Saat ditebas benar, objek terbelah menjadi dua bagian yang jatuh terpisah dengan percikan warna; jika menebas bom, layar berkedip merah dan poin berkurang.";
+            document.querySelector('input[name="playMode"][value="single"]').checked = true;
+            document.getElementById('durationRule').selectedIndex = 0; // Pilihan waktu
+            document.getElementById('gasMode').value = "both";
+        } else if (type === 'grabThrow') {
+            document.getElementById('gameTitle').value = "AR Lempar Sasaran: Klasifikasi & Akurasi";
+            document.getElementById('targetAudience').value = "Siswa SMP (Interaktif, kompetitif, desain modern)";
+            document.getElementById('subjectTopic').value = "Biologi & Geografi (Klasifikasi Makhluk Hidup / Benua & Negara)";
+            document.getElementById('contentData').value = "Di bagian bawah muncul bola/kartu objek (misal: nama hewan atau nama negara), sedangkan di bagian atas/samping bergerak 2-3 keranjang/papan sasaran kategori (misal: Mamalia, Reptil, Aves).";
+            document.getElementById('sensorType').value = "hands";
+            updateSensorSubOptions();
+            document.getElementById('gestureTrigger').selectedIndex = 2; // Grab & Throw velocity
+            document.getElementById('customSensor').value = "Hitung vektor kecepatan tangan (vx, vy) selama 5 frame terakhir sebelum pemain membuka jari/melepas cubitan, lalu luncurkan objek mengikuti arah dan kekuatan ayunan tangan pemain.";
+            document.getElementById('gameType').selectedIndex = 3; // Grab & Throw Target
+            document.getElementById('customGameMechanic').value = "Tampilkan garis lintasan bidikan putus-putus (trajectory preview) saat objek sedang digenggam, dan efek jaring bergetar saat objek masuk tepat ke papan sasaran yang benar.";
+            document.querySelector('input[name="playMode"][value="single"]').checked = true;
+            document.getElementById('gasMode').value = "recap_log";
+        } else if (type === 'flappyBlink') {
+            document.getElementById('gameTitle').value = "Flappy Blink Edu: Terbang Kendali Kedipan";
+            document.getElementById('targetAudience').value = "Siswa SD / Fase A-C (Visual cerah, font besar, instruksi sederhana)";
+            document.getElementById('subjectTopic').value = "Bahasa Indonesia (Sinonim, Antonim & Kata Baku)";
+            document.getElementById('contentData').value = "Karakter burung terbang maju melewati dua celah pipa (atas dan bawah) yang masing-masing bertuliskan opsi jawaban atas kata kunci di atas layar.";
+            document.getElementById('sensorType').value = "facemesh";
+            updateSensorSubOptions();
+            document.getElementById('gestureTrigger').selectedIndex = 0; // Kedipan mata / angkat alis
+            document.getElementById('customSensor').value = "Gunakan rasio keterbukaan mata (Eye Aspect Ratio) atau jarak alis-mata dengan cooldown 200ms agar setiap kedipan cepat memberikan dorongan terbang ke atas yang responsif.";
+            document.getElementById('gameType').selectedIndex = 7; // Flappy Obstacle Jumper
+            document.querySelector('input[name="playMode"][value="single"]').checked = true;
+            document.getElementById('gasMode').value = "leaderboard";
+        } else if (type === 'whackMole') {
+            document.getElementById('gameTitle').value = "AR Whack-a-Mole: Pukul Jawaban Benar";
+            document.getElementById('targetAudience').value = "Siswa SD / Fase A-C (Visual cerah, font besar, instruksi sederhana)";
+            document.getElementById('subjectTopic').value = "Matematika Dasar (Perkalian & Pembagian Cepat)";
+            document.getElementById('contentData').value = "Tampilkan grid 3x2 (6 lubang sasaran) di layar. Dari lubang-lubang tersebut muncul karakter yang membawa papan angka jawaban benar dan pengecoh secara bergantian selama 2 detik.";
+            document.getElementById('sensorType').value = "hands";
+            updateSensorSubOptions();
+            document.getElementById('gestureTrigger').selectedIndex = 3; // Ujung jari / telapak menyentuh
+            document.getElementById('gameType').selectedIndex = 8; // Whack-a-Mole
+            document.querySelector('input[name="playMode"][value="single"]').checked = true;
+            document.getElementById('gasMode').value = "leaderboard";
+        } else if (type === 'quizHead') {
             document.getElementById('gameTitle').value = "Kuis Miring Kepala: Fakta atau Mitos Sains";
             document.getElementById('targetAudience').value = "Siswa SMP (Interaktif, kompetitif, desain modern)";
             document.getElementById('subjectTopic').value = "IPA Terpadu (Sistem Tata Surya & Fisika Dasar)";
             document.getElementById('contentData').value = "Pernyataan Benar/Salah seputar planet dan gaya gravitasi.";
             document.getElementById('sensorType').value = "facemesh";
             updateSensorSubOptions();
-            document.getElementById('gestureTrigger').selectedIndex = 1;
-            document.getElementById('gameType').selectedIndex = 1;
+            document.getElementById('gestureTrigger').selectedIndex = 1; // Miring kepala
+            document.getElementById('gameType').selectedIndex = 5; // Gesture Quiz
             document.querySelector('input[name="playMode"][value="single"]').checked = true;
             document.getElementById('gasMode').value = "leaderboard";
             document.getElementById('gasSheetName').value = "LeaderboardSains";
@@ -940,8 +1109,8 @@ Berikan kode HTML lengkap yang bersih, terstruktur, memiliki komentar penjelas d
             document.getElementById('contentData').value = "Kata kunci muncul di tengah atas layar; pemain kiri dan kanan berlomba menyentuh terjemahan/sinonim yang benar di sisi masing-masing.";
             document.getElementById('sensorType').value = "hands";
             updateSensorSubOptions();
-            document.getElementById('gestureTrigger').selectedIndex = 0;
-            document.getElementById('gameType').selectedIndex = 0;
+            document.getElementById('gestureTrigger').selectedIndex = 3;
+            document.getElementById('gameType').selectedIndex = 4; // Catch & Avoid
             document.querySelector('input[name="playMode"][value="vs_player_split"]').checked = true;
             document.getElementById('gasMode').value = "none";
         } else if (type === 'botPinch') {
@@ -951,21 +1120,23 @@ Berikan kode HTML lengkap yang bersih, terstruktur, memiliki komentar penjelas d
             document.getElementById('contentData').value = "Emoji sampah organik (kulit pisang, daun, sisa apel) vs anorganik (botol plastik, kaleng, kardus).";
             document.getElementById('sensorType').value = "hands";
             updateSensorSubOptions();
-            document.getElementById('gestureTrigger').selectedIndex = 1;
-            document.getElementById('gameType').selectedIndex = 2;
+            document.getElementById('gestureTrigger').selectedIndex = 2;
+            document.getElementById('gameType').selectedIndex = 6; // Drag & Drop Sorting
             document.querySelector('input[name="playMode"][value="vs_bot"]').checked = true;
             document.getElementById('featTTS').checked = true;
             document.getElementById('gasMode').value = "recap_log";
             document.getElementById('gasSheetName').value = "RekapIPAS";
             document.getElementById('gasColumns').value = "Timestamp, Nama Siswa, Kelas, Skor, Tingkat Kesulitan Bot";
         }
+
         toggleModeDetails();
         toggleGasDetails();
         generatePrompt();
-        showToast("Preset diterapkan!");
+        showToast("Preset adaptasi permainan diterapkan!");
     }
 
     function resetForm() {
+        document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('input[type="text"], input[type="url"], textarea').forEach(el => {
             if (!['prompt-output', 'multiplayerDetail', 'gasSheetName', 'gasColumns'].includes(el.id)) {
                 el.value = '';
